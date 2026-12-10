@@ -1,6 +1,12 @@
 @"
 # 📊 InsightFlow AI — Autonomous Self-Correcting SQL & BI Analyst Agent
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://langchain-dsh3gbn5gf9dkmx5kxpug2.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
+
+**🌐 Live Demo:** [https://langchain-dsh3gbn5gf9dkmx5kxpug2.streamlit.app/](https://langchain-dsh3gbn5gf9dkmx5kxpug2.streamlit.app/)
+
 An **Agentic AI Business Intelligence (BI) & SQL Analyst** built with **LangGraph**, **Groq**, **SQLite**, and **Streamlit**. Instead of acting as a brittle single-shot text-to-SQL wrapper, this agent inspects database schemas dynamically, executes read-only SQL queries, diagnoses syntax or empty-result errors, rewrites queries autonomously, and renders interactive visualizations.
 
 ---
