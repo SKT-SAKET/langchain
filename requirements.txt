@@ -1,0 +1,13 @@
+langchain
+langchain-core
+langchain-groq
+langchain-google-genai
+langgraph
+python-dotenv
+pydantic
+sqlalchemy
+pandas
+plotly
+streamlit
+
+openpyxl
