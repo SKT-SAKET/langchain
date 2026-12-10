@@ -6,20 +6,28 @@ import httpx
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage
-from langgraph.graph import StateGraph, MessagesState, START, END
+from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition
 from tools.sql_tools import get_database_schema, execute_sql_query
 
-load_dotenv()
+load_dotenv(override=True)
+
+# Read API key from environment or Streamlit Cloud Secrets
+groq_key = os.getenv("GROQ_API_KEY", "").strip()
+if not groq_key:
+    try:
+        import streamlit as st
+        groq_key = st.secrets.get("GROQ_API_KEY", "").strip()
+    except Exception:
+        pass
 
 tools = [get_database_schema, execute_sql_query]
 
-# Force IPv4 & disable HTTP/2 handshake issues on Windows
-transport = httpx.HTTPTransport(local_address="0.0.0.0", retries=3)
-custom_http_client = httpx.Client(transport=transport, timeout=30.0, http2=False)
+custom_http_client = httpx.Client(timeout=30.0, http2=False)
 
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model="openai/gpt-oss-120b",
+    api_key=groq_key,
     temperature=0,
     http_client=custom_http_client
 ).bind_tools(tools)
@@ -45,18 +53,3 @@ workflow.add_conditional_edges("analyst", tools_condition)
 workflow.add_edge("tools", "analyst")
 
 sql_agent = workflow.compile()
-
-from dotenv import load_dotenv
-
-load_dotenv(override=True)
-
-groq_key = os.getenv("GROQ_API_KEY", "").strip()
-if not groq_key:
-    raise ValueError("GROQ_API_KEY missing hai! .env file check karo.")
-
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=groq_key,
-    temperature=0,
-    http_client=custom_http_client
-).bind_tools(tools)
